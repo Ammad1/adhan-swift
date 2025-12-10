@@ -126,7 +126,58 @@ public enum CalculationMethod: String, Codable, CaseIterable {
 
     // Dianet
     case turkey
-
+    
+    // Ministry of Justice, Islamic Affairs and Waqf
+    case Bahrain
+    
+    // Ministry of Endowments and Religious Affairs
+    case Oman
+    
+    // Ministry of Awqaf, Islamic Affairs and Holy Places
+    case Jordan
+    
+    // Ministry of Awqaf and Religious Affairs (State of Palestine)
+    case Palestine
+    
+    // MinistÃ¨re des Habous et des Affaires Islamiques
+    case Morocco
+    
+    // MinistÃ¨re des Affaires Religieuses et des Wakfs
+    case Algeria
+    
+    // Ministry of Religious Affairs, Tunisia
+    case Tunisia
+    
+    // General Authority of Awqaf and Islamic Affairs
+    case Libya
+    
+    // Sudanese General Authority for Awqaf / Islamic Affairs
+    case Sudan
+    
+    // SIHAT/KEMENAG (Kementerian Agama RI)
+    case Sihat
+    
+    // JAKIM (Jabatan Kemajuan Islam Malaysia)
+    case Jakim
+    
+    // Musulmans de France (Ex-UOIF) - Angle 12
+    case UOIF
+    
+    // France - Algle 15°
+    case France_Algle_15
+    
+    // France - Algle 18°
+    case France_Algle_18
+    
+    // Custom Angles
+    case customAngles
+    
+    // Fixed Isha Angles Interval
+    case fixedIshaAngle
+    
+    // Shia Ithna Ashari (Jafari)
+    case Jafari
+    
     // Other
     case other
 
@@ -172,6 +223,57 @@ public enum CalculationMethod: String, Codable, CaseIterable {
         case .turkey:
             var params = CalculationParameters(fajrAngle: 18, ishaAngle: 17, method: self)
             params.methodAdjustments = PrayerAdjustments(fajr: 0, sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7, isha: 0)
+            return params
+        case .Bahrain:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .Oman:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .Jordan:
+            var params = CalculationParameters(fajrAngle: 19, ishaAngle: 17.5, method: self)
+            return params
+        case .Palestine:
+            var params = CalculationParameters(fajrAngle: 19, ishaAngle: 17, method: self)
+            return params
+        case .Morocco:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 17, method: self)
+            return params
+        case .Algeria:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 17, method: self)
+            return params
+        case .Tunisia:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .Libya:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .Sudan:
+            var params = CalculationParameters(fajrAngle: 19.5, ishaAngle: 17.5, method: self)
+            return params
+        case .Sihat:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .Jakim:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .UOIF:
+            var params = CalculationParameters(fajrAngle: 12, ishaAngle: 12, method: self)
+            return params
+        case .France_Algle_15:
+            var params = CalculationParameters(fajrAngle: 15, ishaAngle: 15, method: self)
+            return params
+        case .France_Algle_18:
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            return params
+        case .customAngles:
+            var params = CalculationParameters(fajrAngle: 16, ishaAngle: 14, method: self)
+            return params
+        case .fixedIshaAngle:
+            var params = CalculationParameters(fajrAngle: 19.5, ishaInterval: 90, method: self)
+            return params
+        case .Jafari:
+            var params = CalculationParameters(fajrAngle: 16, ishaAngle: 14, method: self)
             return params
         case .other:
             return CalculationParameters(fajrAngle: 0, ishaAngle: 0, method: self)
